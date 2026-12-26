@@ -36,6 +36,16 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: '4mb' },
   },
+  async redirects() {
+    // The shop was renamed: keep links to its old project page working.
+    return [
+      {
+        source: '/projects/crochet-by-nouhad',
+        destination: '/projects/sennara',
+        permanent: true,
+      },
+    ]
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },
